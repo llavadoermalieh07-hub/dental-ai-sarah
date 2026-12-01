@@ -1,25 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Sarah - Dental AI Receptionist</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent AI Sarah - Dental AI Receptionist | $197/mo</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;text-align:center;padding:40px;background:#f0f8ff}
-h1{color:#0077b6;font-size:40px}
-.box{background:white;padding:30px;border-radius:20px;max-width:500px;margin:auto;box-shadow:0 4px 20px #ccc}
-button{background:#0077b6;color:white;padding:15px 30px;border:none;border-radius:10px;font-size:18px;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:#0a0a0b;color:white;line-height:1.6}
+.hero{padding:80px 20px 60px;text-align:center;background:radial-gradient(600px at 50% -10%,#7c3aed22,transparent)}
+.badge{display:inline-block;background:#1f1f23;border:1px solid #2a2a2e;padding:6px 14px;border-radius:999px;font-size:12px;margin-bottom:20px}
+h1{font-size:clamp(32px,6vw,56px);font-weight:800;letter-spacing:-0.03em;line-height:1.05}
+h1 span{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#a1a1aa;max-width:600px;margin:20px auto 30px;font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.btn{padding:14px 26px;border-radius:12px;font-weight:600;text-decoration:none;display:inline-block}
+.btn-primary{background:white;color:black}
+.btn-ghost{background:#1f1f23;color:white;border:1px solid #2a2a2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1000px;margin:50px auto;padding:0 20px}
+.card{background:#111113;border:1px solid #1f1f23;border-radius:16px;padding:24px}
+.card h3{margin-bottom:8px}
+.card p{color:#a1a1aa;font-size:14px}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1000px;margin:40px auto;padding:0 20px}
+.price-card{background:#111113;border:1px solid #222;border-radius:20px;padding:28px;position:relative}
+.price-card.popular{border-color:#7c3aed;background:linear-gradient(180deg,#1a1333,#111113)}
+.price{font-size:36px;font-weight:800;margin:10px 0}
+.price span{font-size:16px;color:#a1a1aa;font-weight:400}
+ul{list-style:none;margin-top:16px}
+ul li{padding:6px 0;color:#d4d4d8;font-size:14px}
+ul li:before{content:"✓ ";color:#a78bfa;font-weight:bold}
+.chat-demo{max-width:500px;margin:60px auto;background:#111113;border:1px solid #222;border-radius:20px;overflow:hidden}
+.chat-head{background:#18181b;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.chat-body{padding:16px;height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:14px;max-width:80%;font-size:14px}
+.user{align-self:flex-end;background:white;color:black}
+.bot{align-self:flex-start;background:#27272a}
+.chat-input{display:flex;padding:10px;border-top:1px solid #222;gap:8px}
+.chat-input input{flex:1;background:#18181b;border:1px solid #222;border-radius:10px;padding:10px 14px;color:white}
+.chat-input button{background:white;color:black;border:none;border-radius:10px;padding:10px 16px;font-weight:600}
+footer{padding:40px;text-align:center;color:#52525b;font-size:12px;border-top:1px solid #1a1a1a;margin-top:60px}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🦷 Sarah</h1>
-<h2>AI Receptionist for Dental Clinics</h2>
-<p>Hi! Thank you for calling Bright Smile Dental! This is Sarah, how can I help you?</p>
-<p>✅ Books appointments 24/7<br>✅ No missed calls<br>✅ Saves to Google Sheets</p>
-<button onclick="alert('Hi! This is Sarah! What service do you need? Cleaning, Braces or Check-up?')">🎙️ Try Sarah - Demo</button>
-<p><br>Services: Cleaning $50 | Check-up $30 | Whitening $150</p>
-<p><b>For clinics in Hong Kong</b><br>Setup $299 | Monthly $99</p>
+<div class="hero">
+<div class="badge">✨ LIVE IN 24 HOURS • DONE-FOR-YOU SETUP</div>
+<h1>Rent AI Sarah<br><span>Your Dental Clinic's<br>24/7 AI Receptionist</span></h1>
+<p class="sub">We install Sarah in your Facebook Page. She answers in 10 seconds, books appointments while you sleep. You do nothing — we do all setup.</p>
+<div class="cta">
+<a class="btn btn-primary" href="#pricing">Rent Sarah for $197/mo →</a>
+<a class="btn btn-ghost" href="#demo">Try Live Demo</a>
 </div>
+<p style="color:#71717a;font-size:13px;margin-top:12px">No tech skills needed • No hiring • Cancel anytime</p>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⏰ Never Miss a Patient</h3><p>Sarah replies in 10 seconds, even at 11pm Sunday. No more lost bookings after hours.</p></div>
+<div class="card"><h3>📅 Auto Booking</h3><p>She checks your schedule, books, and sends confirmation. You wake up to new patients.</p></div>
+<div class="card"><h3>💰 Cheaper than Staff</h3><p>Human: ₱20k/mo + absent. Sarah: $197/mo, never sleeps, never late.</p></div>
+</div>
+
+<div id="demo" class="chat-demo">
+<div class="chat-head"><span>🦷 Sarah - Smile Dental (Demo)</span><span style="font-size:12px;color:#22c55e">● Online</span></div>
+<div class="chat-body" id="chatBody">
+<div class="msg bot">Hi! I'm Sarah from Smile Dental 😊 How can I help you today?</div>
+</div>
+<div class="chat-input">
+<input id="chatInput" placeholder="Type: Magkano cleaning?" onkeypress="if(event.key==='Enter')sendMsg()">
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+
+<div id="pricing" class="pricing">
+<div class="price-card">
+<h3>Starter</h3><div class="price">$97<span>/mo</span></div><p style="color:#a1a1aa;font-size:13px">For 1 FB Page</p>
+<ul><li>24/7 AI Replies</li><li>Price List Automation</li><li>Basic Booking</li><li>We Setup Everything</li></ul>
+<a href="#" class="btn btn-ghost" style="width:100%;margin-top:20px;text-align:center">Start with Starter</a>
+</div>
+<div class="price-card popular">
+<div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#7c3aed;padding:4px 12px;border-radius:999px;font-size:11px">MOST POPULAR</div>
+<h3>Pro - Agency Rent</h3><div class="price">$197<span>/mo</span></div><p style="color:#a1a1aa;font-size:13px">FB + IG + Website</p>
+<ul><li>Everything in Starter</li><li>IG + Website Chat</li><li>Auto Booking + Reminders</li><li>Weekly Report: "Sarah saved 15hrs"</li><li>Support + Updates</li></ul>
+<a href="#" class="btn btn-primary" style="width:100%;margin-top:20px;text-align:center">Rent Sarah Pro →</a>
+</div>
+<div class="price-card">
+<h3>Premium</h3><div class="price">$397<span>/mo</span></div><p style="color:#a1a1aa;font-size:13px">All platforms + WhatsApp</p>
+<ul><li>Everything in Pro</li><li>WhatsApp + Google Business</li><li>Review Requests Auto</li><li>Custom Training</li><li>Monthly Strategy Call</li></ul>
+<a href="#" class="btn btn-ghost" style="width:100%;margin-top:20px;text-align:center">Get Premium</a>
+</div>
+</div>
+
+<div style="max-width:700px;margin:60px auto;padding:0 20px;text-align:center">
+<h2 style="font-size:28px">How Renting Works</h2>
+<div style="margin-top:30px;display:grid;gap:20px;text-align:left">
+<div style="display:flex;gap:16px"><div style="background:#7c3aed;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div><div><b>You Rent Sarah</b><br><span style="color:#a1a1aa">Choose Pro $197/mo. We send you 3 questions: FB Page, price list, clinic hours.</span></div></div>
+<div style="display:flex;gap:16px"><div style="background:#7c3aed;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div><div><b>We Setup in 24hrs (You Do Nothing)</b><br><span style="color:#a1a1aa">We clone Sarah, connect to your FB Page, test. You get "Sarah is Live" message.</span></div></div>
+<div style="display:flex;gap:16px"><div style="background:#7c3aed;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div><div><b>Sarah Books While You Sleep</b><br><span style="color:#a1a1aa">Patients message at midnight → Sarah replies → Booking saved to Supabase → You wake up to new patients.</span></div></div>
+</div>
+</div>
+
+<footer>© 2026 Sarah AI Agency • Built on GitHub Pages + Supabase • Template for Dental Clinics</footer>
+
+<script>
+// === SUPABASE CONFIG - PALITAN MO BEH! ===
+const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+const SUPABASE_KEY = "YOUR_ANON_KEY";
+
+let supabaseClient = null;
+if(SUPABASE_URL.includes("supabase.co") && !SUPABASE_URL.includes("YOUR_PROJECT")){
+  supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+async function sendMsg(){
+  const input = document.getElementById('chatInput');
+  const body = document.getElementById('chatBody');
+  const text = input.value.trim();
+  if(!text) return;
+  body.innerHTML += `<div class="msg user">${text}</div>`;
+  input.value = ""; body.scrollTop = body.scrollHeight;
+  let reply = "Thanks! Our cleaning is ₱1,500. Would you like to book? We have Monday 10am available 😊";
+  if(text.toLowerCase().includes("pasta")||text.toLowerCase().includes("filling")) reply = "Pasta (filling) is ₱2,000 per tooth. Light-cure composite, 1 year warranty. Book now?";
+  if(text.toLowerCase().includes("bunot")||text.toLowerCase().includes("extract")) reply = "Bunot is ₱1,800. Simple extraction. Need to check x-ray first. When do you want to come?";
+  setTimeout(async ()=>{
+    body.innerHTML += `<div class="msg bot">${reply}</div>`;
+    body.scrollTop = body.scrollHeight;
+    if(supabaseClient){
+      try{ await supabaseClient.from('chats').insert([{clinic_id: 'demo-smile-dental', user_message: text, sarah_reply: reply}]); }catch(e){}
+    }
+  }, 800);
+}
+</script>
 </body>
 </html>
-Compose
-Write to Mhang Ashtiel
